@@ -504,7 +504,7 @@ function App() {
       <Section id="algorithms" number="04" eyebrow="Algorithm" title="Solve 0/1 Knapsack using dynamic programming"><Algorithms /></Section>
       <Section id="walkthrough" number="05" eyebrow="Core Interactive Solver" title="Build the V table step by step"><DPWalkthrough /></Section>
       <Section id="try" number="06" eyebrow="Input Solver" title="Solve your own knapsack instance"><InteractiveSolver /></Section>
-      <Section id="ai" number="08" eyebrow="AI Significance" title="The same constrained-choice pattern appears in AI"><AISignificance /></Section>
+      <Section id="ai" number="07" eyebrow="AI Significance" title="The same constrained-choice pattern appears in AI"><AISignificance /></Section>
       <footer>Prepared by Ghanshyam Ghimire · B.Tech AI, 4th Semester · Kathmandu University · Optimization Theory</footer>
     </>
   );
