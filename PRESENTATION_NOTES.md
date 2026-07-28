@@ -40,4 +40,4 @@ V[i][w] = max(
 
 ## Important point
 
-Greedy works for fractional knapsack, but not always for 0/1 knapsack because whole-item decisions can block better combinations.
+The table is useful because it remembers solved subproblems. Instead of recalculating every possible subset from scratch, dynamic programming builds the answer systematically.

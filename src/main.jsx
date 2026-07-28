@@ -254,37 +254,21 @@ function Intuition() {
 }
 
 function Algorithms() {
-  const frac = [
-    { name: 'Item 1', w: 10, v: 60 },
-    { name: 'Item 2', w: 20, v: 100 },
-    { name: 'Item 3', w: 30, v: 120 }
-  ].sort((a, b) => b.v / b.w - a.v / a.w);
-  let remaining = 50;
-
   return (
-    <div className="algo-grid">
+    <div className="algo-grid single">
       <div className="panel algo">
-        <h3>Fractional Knapsack <span>Greedy</span></h3>
-        <p>Sort by value density vᵢ/wᵢ and take as much as possible. This is optimal only when partial items are allowed.</p>
-        {frac.map((item) => {
-          const fraction = Math.min(1, Math.max(0, remaining / item.w));
-          remaining -= item.w * fraction;
-          return (
-            <div className="ratio-row" key={item.name}>
-              <b>{item.name}</b>
-              <div><span style={{ width: `${fraction * 100}%` }} /></div>
-              <small>{Math.round(fraction * 100)}%</small>
-            </div>
-          );
-        })}
-      </div>
-      <div className="panel algo">
-        <h3>0/1 Knapsack <span>DP</span></h3>
-        <p>Whole-item decisions require comparing subproblems. The V table stores the best value using the first i items and capacity w.</p>
+        <h3>0/1 Knapsack <span>Dynamic Programming</span></h3>
+        <p>For classroom presentation, focus on one exact method: dynamic programming. The table V stores the best value for every pair of item count i and capacity w.</p>
         <pre>V[i][w] = max(
   V[i-1][w],
   vᵢ + V[i-1][w-wᵢ]
 )</pre>
+        <div className="dp-flow" aria-label="Dynamic programming decision flow">
+          <div><b>1</b><span>Define state V[i][w]</span></div>
+          <div><b>2</b><span>Compare not take vs take</span></div>
+          <div><b>3</b><span>Store the maximum value</span></div>
+          <div><b>4</b><span>Backtrack selected items</span></div>
+        </div>
       </div>
     </div>
   );
@@ -447,47 +431,50 @@ function SolverResult({ result }) {
   );
 }
 
-function InsightAndGreedy() {
-  const greedyItems = [
-    { name: 'Item 1', w: 10, v: 60 },
-    { name: 'Item 2', w: 20, v: 100 },
-    { name: 'Item 3', w: 30, v: 120 }
-  ];
-  const optimal = computeDP(greedyItems, 50);
-  const traced = traceSolution(optimal.table, greedyItems, 50);
-
-  return (
-    <div className="insight-grid">
-      <div className="panel">
-        <h3>Optimal substructure</h3>
-        <p>The best value at V[i][w] is built from smaller optimal answers: either do not take item i, or take it and use the best remaining-capacity solution.</p>
-        <svg viewBox="0 0 360 170" className="mini-tree">
-          <path d="M180 28 L95 85 M180 28 L265 85 M95 85 L55 140 M95 85 L135 140 M265 85 L225 140 M265 85 L305 140" />
-          {[[180,28,'(3,5)'],[95,85,'(2,5)'],[265,85,'(2,2)'],[55,140,'(1,2)'],[135,140,'(1,5)'],[225,140,'(1,2)'],[305,140,'(1,0)']].map(([x,y,label], idx) => <g key={label + idx}><circle cx={x} cy={y} r="22" className={label === '(1,2)' ? 'repeat' : ''} /><text x={x} y={y + 4}>{label}</text></g>)}
-        </svg>
-      </div>
-      <div className="panel">
-        <h3>Why greedy fails</h3>
-        <p>By ratio, greedy takes items 1 and 2 for value 160. DP skips item 1 and takes items 2 and 3 for value 220.</p>
-        <div className="compare">
-          <div><b>Greedy</b><span>1 + 2</span><strong>160</strong></div>
-          <div><b>DP optimal</b><span>{traced.selected.map((idx) => idx + 1).join(' + ')}</span><strong>{optimal.table[3][50]}</strong></div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function AISignificance() {
+  const cards = [
+    {
+      title: 'Feature selection',
+      text: 'Choose the most useful subset of features under limits on dimensionality, latency, or interpretability.',
+      icon: (
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M7 9h34L28 25v12l-8 4V25L7 9Z" />
+          <circle cx="16" cy="15" r="2" />
+          <circle cx="24" cy="15" r="2" />
+          <circle cx="32" cy="15" r="2" />
+        </svg>
+      )
+    },
+    {
+      title: 'Budgeted learning',
+      text: 'Spend limited annotation or data-acquisition budget where the expected value is highest.',
+      icon: (
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <ellipse cx="24" cy="13" rx="15" ry="6" />
+          <path d="M9 13v21c0 3.4 6.7 6 15 6s15-2.6 15-6V13" />
+          <path d="M9 24c0 3.4 6.7 6 15 6s15-2.6 15-6" />
+          <path d="M19 20h10" />
+        </svg>
+      )
+    },
+    {
+      title: 'Resource constraints',
+      text: 'Allocate memory, compute, or energy across competing model components and requests.',
+      icon: (
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="12" y="12" width="24" height="24" rx="4" />
+          <path d="M18 4v8M30 4v8M18 36v8M30 36v8M4 18h8M4 30h8M36 18h8M36 30h8" />
+          <path d="M20 27l4-9 4 9" />
+        </svg>
+      )
+    }
+  ];
+
   return (
     <div className="ai-grid">
-      {[
-        ['Feature selection', 'Choose the most useful subset of features under limits on dimensionality, latency, or interpretability.'],
-        ['Budgeted learning', 'Spend limited annotation or data-acquisition budget where the expected value is highest.'],
-        ['Resource constraints', 'Allocate memory, compute, or energy across competing model components and requests.']
-      ].map(([title, text]) => (
+      {cards.map(({ title, text, icon }) => (
         <div className="panel ai-card" key={title}>
-          <div className="icon" />
+          <div className="icon">{icon}</div>
           <h3>{title}</h3>
           <p>{text}</p>
         </div>
@@ -506,7 +493,7 @@ function App() {
             <a href="#formulation">Formulation</a>
             <a href="#walkthrough">DP</a>
             <a href="#try">Solver</a>
-            <a href="#insight">Insight</a>
+            <a href="#ai">AI</a>
           </div>
         </div>
       </nav>
@@ -514,10 +501,9 @@ function App() {
       <Section id="define" number="01" eyebrow="Definition" title="What are we choosing?"><DefinitionDemo /></Section>
       <Section id="formulation" number="02" eyebrow="Mathematical Formulation" title="The whole problem in one simple idea"><Formulation /></Section>
       <Section id="intuition" number="03" eyebrow="Visual Intuition" title="Value grows; capacity pushes back"><Intuition /></Section>
-      <Section id="algorithms" number="04" eyebrow="Algorithms" title="Greedy for fractional, DP for 0/1"><Algorithms /></Section>
+      <Section id="algorithms" number="04" eyebrow="Algorithm" title="Solve 0/1 Knapsack using dynamic programming"><Algorithms /></Section>
       <Section id="walkthrough" number="05" eyebrow="Core Interactive Solver" title="Build the V table step by step"><DPWalkthrough /></Section>
       <Section id="try" number="06" eyebrow="Input Solver" title="Solve your own knapsack instance"><InteractiveSolver /></Section>
-      <Section id="insight" number="07" eyebrow="Mathematical Insight" title="Why the table is not just bookkeeping"><InsightAndGreedy /></Section>
       <Section id="ai" number="08" eyebrow="AI Significance" title="The same constrained-choice pattern appears in AI"><AISignificance /></Section>
       <footer>Prepared by Ghanshyam Ghimire · B.Tech AI, 4th Semester · Kathmandu University · Optimization Theory</footer>
     </>

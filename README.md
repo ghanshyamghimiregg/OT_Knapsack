@@ -53,11 +53,9 @@ if w_i > w:
 - SVG knapsack and item illustrations
 - Formula explanation with hover/click highlighting
 - Capacity fill visualization
-- Fractional vs 0/1 knapsack comparison
 - Step-by-step dynamic programming table
 - Custom solver with user-defined weights, values, and capacity
 - Solution backtracking path highlighted in the final V table
-- Greedy failure example
 - AI relevance section
 
 ## Project Structure
@@ -120,7 +118,7 @@ current best = max(not taking item, taking item)
 
 5. Walk through the V table section step by step.
 6. Use the custom solver to demonstrate another example live.
-7. End with why greedy fails and where the same pattern appears in AI.
+7. End with where the same constrained-choice pattern appears in AI.
 
 ## Tech Stack
 
